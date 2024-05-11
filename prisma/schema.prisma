@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model superstore {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  Category      String
+  City          String
+  Country       String
+  Customer_ID   String   @map("Customer ID")
+  Customer_Name String   @map("Customer Name")
+  Discount      Float
+  Order_Date    DateTime @map("Order Date") @db.Date
+  Order_ID      String   @map("Order ID")
+  Postal_Code   Int      @map("Postal Code")
+  Product_ID    String   @map("Product ID")
+  Product_Name  String   @map("Product Name")
+  Profit        Float
+  Quantity      Int
+  Region        String
+  Row_ID        Int      @map("Row ID")
+  Sales         Float
+  Segment       String
+  Ship_Date     DateTime @map("Ship Date") @db.Date
+  Ship_Mode     String   @map("Ship Mode")
+  State         String
+  Sub_Category  String   @map("Sub-Category")
+}
