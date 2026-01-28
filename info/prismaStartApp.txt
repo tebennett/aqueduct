@@ -1,0 +1,17 @@
+npx ts-node index.ts  --- start prisma server
+
+tsx index.ts
+
+npm run build  --  generate prisma bindings
+
+npm run dev   -- start app in dev mode
+
+
+output = src/generated/prisma
+
+
+
+generator client {
+  provider     = "prisma-client"           // no `-js` at the end
+  output       = "../src/generated/prisma" // `output` is required
+}
